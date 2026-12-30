@@ -1,5 +1,7 @@
 import 'package:material_ui/material_ui.dart';
 
+import '../app_routes.dart';
+
 class HomeScreen extends StatelessWidget {
   const HomeScreen({super.key});
 
@@ -7,73 +9,52 @@ class HomeScreen extends StatelessWidget {
   Widget build(BuildContext context) {
     final colorScheme = Theme.of(context).colorScheme;
 
-    return Scaffold(
-      appBar: AppBar(
-        title: const Text('Household Bin Capacity Planner'),
-        actions: [
-          IconButton(
-            tooltip: 'About',
-            onPressed: () {
-              ScaffoldMessenger.of(context).showSnackBar(
-                const SnackBar(
-                  content: Text(
-                    'A simple planner for smarter household waste-bin choices.',
-                  ),
-                ),
-              );
-            },
-            icon: const Icon(Icons.info_outline_rounded),
-          ),
-          const SizedBox(width: 8),
-        ],
-      ),
-      body: SafeArea(
-        child: LayoutBuilder(
-          builder: (context, constraints) {
-            final isWide = constraints.maxWidth >= 900;
-            final horizontalPadding = isWide ? 48.0 : 20.0;
+    return SafeArea(
+      child: LayoutBuilder(
+        builder: (context, constraints) {
+          final isWide = constraints.maxWidth >= 900;
+          final horizontalPadding = isWide ? 48.0 : 20.0;
 
-            return SingleChildScrollView(
-              padding: EdgeInsets.fromLTRB(
-                horizontalPadding,
-                24,
-                horizontalPadding,
-                48,
-              ),
-              child: Center(
-                child: ConstrainedBox(
-                  constraints: const BoxConstraints(maxWidth: 1180),
-                  child: Column(
-                    crossAxisAlignment: CrossAxisAlignment.stretch,
-                    children: [
-                      _HeroSection(isWide: isWide),
-                      const SizedBox(height: 48),
-                      Text(
-                        'Designed for better waste decisions',
-                        style: Theme.of(context).textTheme.headlineMedium
-                            ?.copyWith(
-                              fontWeight: FontWeight.w700,
-                              color: colorScheme.onSurface,
-                            ),
-                      ),
-                      const SizedBox(height: 8),
-                      Text(
-                        'A clear, practical planner that turns your household '
-                        'waste estimates into a suitable bin-size recommendation.',
-                        style: Theme.of(context).textTheme.bodyLarge
-                            ?.copyWith(color: colorScheme.onSurfaceVariant),
-                      ),
-                      const SizedBox(height: 24),
-                      _FeatureGrid(isWide: isWide),
-                      const SizedBox(height: 48),
-                      const _HowItWorksSection(),
-                    ],
-                  ),
+          return SingleChildScrollView(
+            padding: EdgeInsets.fromLTRB(
+              horizontalPadding,
+              24,
+              horizontalPadding,
+              48,
+            ),
+            child: Center(
+              child: ConstrainedBox(
+                constraints: const BoxConstraints(maxWidth: 1180),
+                child: Column(
+                  crossAxisAlignment: CrossAxisAlignment.stretch,
+                  children: [
+                    _HeroSection(isWide: isWide),
+                    const SizedBox(height: 48),
+                    Text(
+                      'Designed for better waste decisions',
+                      style: Theme.of(context).textTheme.headlineMedium
+                          ?.copyWith(
+                            fontWeight: FontWeight.w700,
+                            color: colorScheme.onSurface,
+                          ),
+                    ),
+                    const SizedBox(height: 8),
+                    Text(
+                      'A clear, practical planner that turns your household '
+                      'waste estimates into a suitable bin-size recommendation.',
+                      style: Theme.of(context).textTheme.bodyLarge
+                          ?.copyWith(color: colorScheme.onSurfaceVariant),
+                    ),
+                    const SizedBox(height: 24),
+                    _FeatureGrid(isWide: isWide),
+                    const SizedBox(height: 48),
+                    const _HowItWorksSection(),
+                  ],
                 ),
               ),
-            );
-          },
-        ),
+            ),
+          );
+        },
       ),
     );
   }
@@ -134,15 +115,8 @@ class _HeroSection extends StatelessWidget {
         ),
         const SizedBox(height: 28),
         FilledButton.icon(
-          onPressed: () {
-            ScaffoldMessenger.of(context).showSnackBar(
-              const SnackBar(
-                content: Text(
-                  'The capacity planner is coming in the next development stage.',
-                ),
-              ),
-            );
-          },
+          onPressed: () =>
+              Navigator.of(context).pushNamed(AppRoutes.calculator),
           icon: const Icon(Icons.calculate_rounded),
           label: const Text('Start Capacity Planner'),
         ),
