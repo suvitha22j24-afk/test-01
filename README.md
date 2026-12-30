@@ -1,3 +1,4 @@
+<<<<<<< HEAD
 # household_bin_capacity_planner
 
 A new Flutter project.
@@ -15,3 +16,6 @@ A few resources to get you started if this is your first Flutter project:
 For help getting started with Flutter development, view the
 [online documentation](https://docs.flutter.dev/), which offers tutorials,
 samples, guidance on mobile development, and a full API reference.
+=======
+# test-01
+>>>>>>> d684ee6a62ffe72f648d49ec3e2433d3e638bedc
