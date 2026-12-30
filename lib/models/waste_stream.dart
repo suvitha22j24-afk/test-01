@@ -23,20 +23,20 @@ class WasteStream {
     colorHex: '#2E7D32',
   );
 
-  static const recycling = WasteStream(
-    id: 'recycling',
-    name: 'Recycling',
-    description: 'Recyclable household packaging and materials.',
-    iconName: 'recycling',
-    colorHex: '#1976D2',
-  );
-
-  static const organicFoodWaste = WasteStream(
-    id: 'organic_food_waste',
-    name: 'Organic/Food Waste',
+  static const organic = WasteStream(
+    id: 'organic',
+    name: 'Organic',
     description: 'Food scraps and other compostable household waste.',
     iconName: 'compost',
     colorHex: '#6D4C41',
+  );
+
+  static const plastic = WasteStream(
+    id: 'plastic',
+    name: 'Plastic',
+    description: 'Plastic bottles, containers, packaging, and other plastics.',
+    iconName: 'recycling',
+    colorHex: '#1976D2',
   );
 
   static const glass = WasteStream(
@@ -47,29 +47,20 @@ class WasteStream {
     colorHex: '#00897B',
   );
 
-  static const paperCardboard = WasteStream(
-    id: 'paper_cardboard',
-    name: 'Paper/Cardboard',
+  static const paper = WasteStream(
+    id: 'paper',
+    name: 'Paper',
     description: 'Paper, newspapers, cardboard, and paper packaging.',
     iconName: 'article',
     colorHex: '#F9A825',
   );
 
-  static const gardenWaste = WasteStream(
-    id: 'garden_waste',
-    name: 'Garden Waste',
-    description: 'Grass, leaves, branches, and other garden waste.',
-    iconName: 'yard',
-    colorHex: '#558B2F',
-  );
-
   static const builtIn = <WasteStream>[
     generalWaste,
-    recycling,
-    organicFoodWaste,
+    organic,
+    plastic,
+    paper,
     glass,
-    paperCardboard,
-    gardenWaste,
   ];
 
   factory WasteStream.fromJson(Map<String, dynamic> json) {
