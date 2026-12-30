@@ -1,21 +1,20 @@
-<<<<<<< HEAD
-# household_bin_capacity_planner
+# Household Bin Capacity Planner
 
-A new Flutter project.
+## Problem
+Families may struggle to choose suitable bin sizes for different waste streams.
 
-## Getting Started
+## Solution
+Estimate required bin capacity using weekly waste volume and collection frequency.
 
-This project is a starting point for a Flutter application.
+## Technologies
+- Flutter
+- Dart
+- SQLite
 
-A few resources to get you started if this is your first Flutter project:
-
-- [Learn Flutter](https://docs.flutter.dev/get-started/learn-flutter)
-- [Write your first Flutter app](https://docs.flutter.dev/get-started/codelab)
-- [Flutter learning resources](https://docs.flutter.dev/reference/learning-resources)
-
-For help getting started with Flutter development, view the
-[online documentation](https://docs.flutter.dev/), which offers tutorials,
-samples, guidance on mobile development, and a full API reference.
-=======
-# test-01
->>>>>>> d684ee6a62ffe72f648d49ec3e2433d3e638bedc
+## Features
+- Waste stream selection
+- Weekly waste volume input
+- Collection frequency
+- Bin capacity calculation
+- Bin size recommendations
+- Calculation history
